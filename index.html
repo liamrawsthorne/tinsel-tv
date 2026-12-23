@@ -63,6 +63,7 @@ a{color:inherit}
 .side .acts button{flex:1 1 auto;background:var(--red);color:#fff;font-size:15px;line-height:1.15;padding:4px 10px}
 .side .acts button:hover{background:var(--deep)}
 .strap{grid-column:1/-1;background:var(--lemon);display:flex;align-items:center;gap:6px 18px;padding:10px 20px;flex-wrap:wrap;position:relative}
+.strap.break{background:var(--ice2)}
 .strap .song{font-weight:800;font-size:clamp(20px,2.600vw,30px);line-height:1.05}
 .strap .song span{display:block;font-weight:500;font-size:17px;line-height:1.25}
 .strap .fact{flex:1 1 260px;font-size:16px;line-height:1.25}
@@ -115,7 +116,7 @@ input[type=range]{accent-color:var(--lemon);width:130px;height:44px}
       <div id="sofar" hidden><h3>Just played</h3><ol id="prev"></ol></div>
       <div class="acts"><button id="over">Start this show again</button><button id="live" hidden>Back to live</button></div>
     </div>
-    <div class="strap">
+    <div class="strap" id="strap">
       <svg class="spark" style="left:4px;top:4px" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>
       <svg class="spark" style="right:6px;bottom:4px;animation-delay:1.100s" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>
       <p class="song"><b id="title"></b><span id="artist"></span></p>
@@ -221,7 +222,7 @@ input[type=range]{accent-color:var(--lemon);width:130px;height:44px}
     <div><h3>The Advent 24 follows the PRS chart</h3><p>These are 24 of the high-placed songs from PRS for Music's 2010 to 2012 airplay Top 50, in its order. Radio plays, not telly plays. <a href="https://noise11.com/news/the-pogues-top-most-played-christmas-song-list-20121211">Full Top 50</a></p></div>
     <div><h3>The Big Sellers 20 follows a fan's list</h3><p>The order comes from one viewer's rebuild of a 2012 best-sellers countdown, keeping 20 of its songs. We could not check it against a broadcast. <a href="https://www.youtube.com/playlist?list=PLx7inG8DP3rPZ28anJ9AEwAVU26_FaYWj">The playlist</a></p></div>
   </div>
-  <p class="fine">Tinsel TV is a fan-made tribute and has no link to any broadcaster. None of the presenters are involved, and the facts on screen are ours, not theirs. Videos play from YouTube. No complete playout log from the period turned up, so the exact order of any given day is a guess.</p>
+  <p class="fine">Tinsel TV is a fan-made tribute and has no link to any broadcaster. None of the presenters are involved, and the facts on screen are ours, not theirs. Videos play from YouTube, which chooses and places the ads. No complete playout log from the period turned up, so the exact order of any given day is a guess.</p>
 </div></section>
 </main>
 
@@ -437,15 +438,30 @@ const say=(m)=>{$('msg').textContent=m;$('msg').hidden=!m};
 
 function card(kick,big,line){$('kick').textContent=kick;$('big').textContent=big;$('say').textContent=line;const m=/^Number (\d+|one!)$/.exec(big),n=m?(m[1]==='one!'?'1':m[1]):'';$('tvnum').textContent=n;$('tvstar').style.display=n?'none':'';$('on').hidden=on;$('card').hidden=false;$('vid').classList.add('off')}
 function strap(k){const v=V[k];$('title').textContent=v[3];$('artist').textContent=v[2]+(v[4]?', '+v[4]:'');$('fact').textContent=v[5];$('code').textContent=CODE(k)}
-function roll(k,from){strap(k);$('card').hidden=true;$('vid').classList.remove('off');spare=0;const o=!asked&&CH[ch].slots[cur].o;if(o&&o[0]!==V[k][0])spare=V[k][0];player.loadVideoById({videoId:o?o[0]:V[k][0],startSeconds:from>2?from:0})}
+function roll(k,from){songKey=k;moving=false;still=0;lastT=-1;$('card').hidden=true;$('vid').classList.remove('off');spare=0;const o=!asked&&CH[ch].slots[cur].o;if(o&&o[0]!==V[k][0])spare=V[k][0];player.loadVideoById({videoId:o?o[0]:V[k][0],startSeconds:from>2?from:0})}
+/* Ad breaks. YouTube does not tell us when an ad is on, so we watch the song's clock: if it is not moving, it's the break. */
+let songKey=null,moving=false,still=0,lastT=-1,breaks=0,onBreak=false;
+const FILL=['Time to put the kettle on.','Quick, find out who has the big tin of chocolates.','Nobody touch the remote.','Just long enough to check the oven.','Go on, one more mince pie.','Somebody let the dog back in.','Pause the row about the good scissors.'];
+function breakOn(){if(onBreak)return;onBreak=true;$('strap').classList.add('break');
+  const s=CH[ch].slots[cur],mid=moving;$('title').textContent='Back after the break';
+  $('artist').textContent=mid?'More of '+V[songKey][3]+' to come':!asked&&s.r?'Then it\'s number '+s.r:'Then it\'s '+V[songKey][2];
+  $('fact').textContent=FILL[breaks++%FILL.length];$('code').textContent='Ads'}
+function breakOff(){if(onBreak){onBreak=false;$('strap').classList.remove('break')}}
+setInterval(()=>{
+  if(!on||!ready||!songKey||$('vid').classList.contains('off'))return;
+  const st=player.getPlayerState(),t=player.getCurrentTime()||0;
+  if(st===1&&lastT>=0&&t>lastT+.05){still=0;if(!moving||onBreak){breakOff();moving=true;strap(songKey)}}
+  else if(st!==0&&!(moving&&st===2)&&++still>=4)breakOn();
+  lastT=t},400);
 function bump(k,secs,kick,big,line){
+  breakOff();songKey=null;
   clearTimeout(timer);if(ready)player.stopVideo();card(kick,big,line);const sl=CH[ch].slots[cur];if(!asked&&sl.r){$('title').textContent='Number '+sl.r;$('artist').textContent='Coming right up';$('fact').textContent='';$('code').textContent='?'}else strap(k);
   if(on)timer=setTimeout(()=>roll(k,0),Math.max(3,secs)*1000)}
 function slot(i,off){
-  const c=CH[ch],s=c.slots[cur=i];asked=null;clearTimeout(timer);if(!on)strap(s.k);panel();
+  const c=CH[ch],s=c.slots[cur=i];asked=null;breakOff();clearTimeout(timer);if(!on)strap(s.k);panel();
   if(!on||!ready)return;
   if(off<GAP)bump(s.k,GAP-off,s.p.n,s.r?(s.r===1?'Number one!':'Number '+s.r):V[s.k][2],s.r===1?"This is it. It's the big one.":V[s.k][5]);
-  else roll(s.k,off-GAP)}
+  else{$('title').textContent='Coming right up';$('artist').textContent=s.r?'Number '+s.r:V[s.k][2];$('fact').textContent='';$('code').textContent='?';roll(s.k,off-GAP)}}
 function goLive(){const w=where(CH[ch]);slot(w.i,w.off)}
 function after(){
   if(queue.length){asked=queue.shift();bump(asked,GAP,'You asked for it',V[asked][2],V[asked][5]);panel();return}
@@ -486,7 +502,7 @@ window.onYouTubeIframeAPIReady=()=>{player=new YT.Player('yt',{width:'100%',heig
     if(++errs>4){clearTimeout(timer);card('Technical fault','Back soon','');return say('Several videos in a row refused to play. Check the connection or any ad blocker, then change channel.')}
     clearTimeout(timer);card('Technical fault','Bear with us','That tape has gone missing. Here comes the next one.');timer=setTimeout(after,2500)}}})};
 let watch=0;
-setInterval(()=>{tick();if(on&&ready&&!$('vid').classList.contains('off')){const st=player.getPlayerState();if(st===-1||st===5||st===2){if(++watch===6)say('If the picture is stuck, tap it once to start it.')}else watch=0}},1000);
+setInterval(()=>{tick();if(on&&ready&&!$('vid').classList.contains('off')){const st=player.getPlayerState();if(st===-1||st===5||st===2){if(++watch===(st===-1?45:6))say('If the picture is stuck, tap it once to start it.')}else watch=0}},1000);
 
 /* controls */
 $('on').onclick=()=>{on=true;if(!player)card('Warming up','One sec','Just wiggling the aerial.');$('on').hidden=true;if(ready)goLive()};
