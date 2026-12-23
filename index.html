@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Tinsel TV</title>
+<meta name="description" content="A make-believe Christmas music video channel in the style of UK music telly, 2000 to 2013. Countdowns, requests and the same videos on repeat.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23c8102e'/><path d='M16 4l3.4 8 8.6.7-6.600 5.600 2.100 8.500L16 22.200l-7.500 4.600 2.100-8.500L4 12.700l8.600-.7z' fill='%23ffe14d'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#c8102e;--deep:#7d0820;--ink:#3b0412;--ice:#d3f1ff;--ice2:#a5e0fb;--lemon:#ffe14d;--snow:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--red);color:var(--snow);font:500 17px/1.45 "Baloo 2","Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}
+h2{font-size:34px;line-height:1.05;font-weight:800}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:4px 18px;background:var(--lemon);color:var(--ink);font-weight:700}
+button:hover{background:#fff}
+button[aria-pressed=true]{background:#fff}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+a{color:inherit}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;padding-block:16px 12px}
+.logo{display:flex;align-items:center;gap:8px;font-size:40px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.logo svg{width:42px;height:42px;flex:none}
+.top p{margin-left:auto;display:flex;gap:18px;font-weight:700;font-size:19px}
+</style>
+<header class="wrap top">
+  <h1 class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1l4.300 10 10.700.9-8.200 7L25.300 30 16 24.200 6.700 30l2.500-11.100-8.200-7 10.700-.9z" fill="#ffe14d"/></svg>Tinsel TV</h1>
+  <p><span id="sleeps"></span><time id="clock"></time></p>
+</header>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 330px;background:var(--deep);color:var(--ink);border:6px solid #fff;border-radius:26px;overflow:hidden}
+.screen{position:relative;aspect-ratio:16/9;background:var(--deep);color:#fff}
+#vid,#vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#vid.off{visibility:hidden}
+.card{position:absolute;inset:0;display:grid;grid-template-columns:1fr minmax(0,42%);align-items:end;gap:12px;padding:clamp(14px,3vw,36px);padding-bottom:0;background:radial-gradient(circle at 78% 60%,#f0304f 0 30%,transparent 30.300%),radial-gradient(circle at 78% 60%,#dd1b3b 0 48%,transparent 48.300%),var(--red);overflow:hidden}
+.card>div{align-self:center;padding-bottom:clamp(14px,3vw,36px)}
+.card .kick{font-weight:700;font-size:clamp(15px,2vw,22px)}
+.card .big{font-size:clamp(34px,7vw,88px);font-weight:800;line-height:.95;letter-spacing:-.03em;color:var(--lemon);text-wrap:balance}
+.card .say{margin-top:10px;font-size:clamp(14px,1.700vw,20px);line-height:1.3;max-width:34ch}
+.card svg{width:100%;max-height:100%;align-self:end;display:block}
+.card button{margin-top:14px;font-size:20px;padding:8px 26px}
+.side{background:var(--ice);padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.side h2{font-size:27px}
+.side .when{font-size:15px;margin-top:2px}
+.num{font-size:92px;font-weight:800;line-height:.8;letter-spacing:-.05em;color:var(--red);padding-top:10px}
+.side h3{font-size:16px;font-weight:700}
+.side li{display:flex;gap:10px;padding:4px 0;line-height:1.2;font-size:16px}
+.side li b{flex:none;width:2ch;text-align:right;color:var(--red)}
+.side .acts{margin-top:auto;display:flex;gap:8px}
+.side .acts button{flex:1 1 auto;background:var(--red);color:#fff;font-size:15px;line-height:1.15;padding:4px 10px}
+.side .acts button:hover{background:var(--deep)}
+.strap{grid-column:1/-1;background:var(--lemon);display:flex;align-items:center;gap:6px 18px;padding:10px 20px;flex-wrap:wrap;position:relative}
+.strap .song{font-weight:800;font-size:clamp(20px,2.600vw,30px);line-height:1.05}
+.strap .song span{display:block;font-weight:500;font-size:17px;line-height:1.25}
+.strap .fact{flex:1 1 260px;font-size:16px;line-height:1.25}
+.strap .code{background:var(--ink);color:var(--lemon);border-radius:10px;padding:2px 12px;font-weight:800;font-size:22px}
+.spark{position:absolute;width:16px;height:16px;fill:#fff;animation:tw 2.400s infinite ease-in-out}
+@keyframes tw{50%{transform:scale(.2) rotate(45deg);opacity:0}}
+.tick{grid-column:1/-1;background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;height:38px;line-height:38px}
+.tick p{display:inline-block;padding-left:100%;animation:run 70s linear infinite}
+.tick span{margin-right:56px}
+@keyframes run{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.tick p{padding-left:16px}}
+.stage:fullscreen{border:0;border-radius:0;grid-template-rows:1fr auto auto;height:100vh}
+.stage:fullscreen .screen{aspect-ratio:auto;height:100%}
+.remote{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-block:16px}
+.remote .vol{display:flex;gap:10px;align-items:center;margin-left:auto}
+input[type=range]{accent-color:var(--lemon);width:130px;height:44px}
+#msg{background:#fff;color:var(--ink);border-radius:14px;padding:12px 18px;margin-bottom:14px}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.strap{order:1}.side{order:2}.tick{order:3}.num{font-size:72px}.remote .vol{margin-left:0}}
+#full{white-space:nowrap}
+@media(max-width:560px){.card{grid-template-columns:1fr 34%}.card .say{display:none}.card button{margin-top:8px;font-size:16px;padding:4px 14px}.card .big{font-size:32px}input[type=range]{width:90px}}
+</style>
+<main>
+<div class="wrap">
+  <p id="msg" role="status" hidden></p>
+  <section class="stage" id="stage" aria-label="Television">
+    <div class="screen">
+      <div id="vid" class="off"><div id="yt"></div></div>
+      <div class="card" id="card">
+        <div>
+          <p class="kick" id="kick">Christmas music videos, all day long</p>
+          <p class="big" id="big">Turn it on</p>
+          <p class="say" id="say">Kezzi and Dean from Fiveways are counting them down.</p>
+          <button id="on">Switch on the telly</button>
+        </div>
+        <svg viewBox="0 0 400 330" role="img" aria-label="Cartoon of the two presenters in Santa hats">
+          <g><path d="M30 330c0-80 35-112 92-112s92 32 92 112z" fill="#a5e0fb"/><path d="M96 218h52v24q-26 24-52 0z" fill="#b9704a"/><path d="M58 118q-8 110 20 122l12-60h64l12 60q30-20 20-122z" fill="#3b0412"/><ellipse cx="122" cy="150" rx="50" ry="60" fill="#d08a60"/><path d="M72 128q50-36 100 0-6-46-50-46t-50 46z" fill="#3b0412"/><path d="M64 108q4-88 74-84 50 6 62 66l-14 8q-18-26-30-30l22 40z" fill="#e8253f"/><circle cx="194" cy="100" r="15" fill="#fff"/><rect x="58" y="96" width="126" height="28" rx="14" fill="#fff"/><g fill="#3b0412"><circle cx="104" cy="152" r="6"/><circle cx="142" cy="152" r="6"/></g><path d="M100 174q23 26 46 0z" fill="#fff"/><circle cx="72" cy="172" r="9" fill="none" stroke="#ffe14d" stroke-width="5"/><circle cx="172" cy="172" r="9" fill="none" stroke="#ffe14d" stroke-width="5"/></g>
+          <g><path d="M190 330c0-84 36-104 96-104s96 20 96 104z" fill="#ffe14d"/><path d="M190 330q4-40 16-62l22 62zm192 0q-4-40-16-62l-22 62z" fill="#fff"/><path d="M262 218h48v24q-24 22-48 0z" fill="#e5a987"/><ellipse cx="286" cy="154" rx="50" ry="60" fill="#f6c3a4"/><path d="M234 140q0-20 12-30l10 24 14-22 14 22 14-22 12 22 16-22q12 10 10 30l-6-8H240z" fill="#ffdf8a"/><path d="M228 110q4-86 72-84 52 4 68 58l-16 10q-16-22-32-26l24 42z" fill="#fff"/><circle cx="360" cy="94" r="15" fill="#a5e0fb"/><rect x="222" y="98" width="128" height="28" rx="14" fill="#a5e0fb"/><g fill="#3b0412"><circle cx="268" cy="156" r="6"/><circle cx="306" cy="156" r="6"/></g><path d="M264 182q22 18 44-4" fill="none" stroke="#3b0412" stroke-width="6" stroke-linecap="round"/></g>
+          <g><rect x="205" y="244" width="22" height="70" rx="11" fill="#3b0412"/><circle cx="216" cy="238" r="23" fill="#7d0820" stroke="#fff" stroke-width="5"/></g>
+        </svg>
+      </div>
+    </div>
+    <div class="side">
+      <div><h2 id="prog"></h2><p class="when" id="when"></p></div>
+      <p class="num" id="num" hidden></p>
+      <div><h3 id="nexth">Coming up</h3><ol id="next"></ol></div>
+      <div id="sofar" hidden><h3>Just played</h3><ol id="prev"></ol></div>
+      <div class="acts"><button id="over">Start this show again</button><button id="live" hidden>Back to live</button></div>
+    </div>
+    <div class="strap">
+      <svg class="spark" style="left:4px;top:4px" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>
+      <svg class="spark" style="right:6px;bottom:4px;animation-delay:1.100s" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>
+      <p class="song"><b id="title"></b><span id="artist"></span></p>
+      <p class="fact" id="fact"></p>
+      <p class="code" id="code" title="Request code"></p>
+    </div>
+    <div class="tick" aria-hidden="true"><p id="tick"></p></div>
+  </section>
+  <div class="remote" aria-label="Remote control">
+    <div id="chans" style="display:contents"></div>
+    <div class="vol"><button id="mute" aria-pressed="false">Mute</button><input type="range" id="vol" min="0" max="100" value="80" aria-label="Volume"><button id="full">Full screen</button></div>
+  </div>
+</div>
+
+<style>
+.ice{background:var(--ice);color:var(--ink);margin-top:26px;padding-block:46px;position:relative}
+.ice::before{content:"";position:absolute;inset:-25px 0 auto;height:26px;background:radial-gradient(60px 26px at 50% 100%,var(--ice) 98%,transparent) 0 0/104px 26px repeat-x}
+.guide{display:grid;gap:8px;margin-top:18px}
+.guide button{display:grid;grid-template-columns:210px 1fr 1fr;gap:4px 18px;text-align:left;background:#fff;padding:12px 18px;align-items:center;font-weight:500;line-height:1.25}
+.guide button:hover{background:var(--ice2)}
+.guide button[aria-pressed=true]{background:var(--lemon)}
+.guide b{font-size:20px;font-weight:800}
+.guide small{display:block;font-size:14px}
+@media(max-width:700px){.guide button{grid-template-columns:1fr}}
+</style>
+<section class="ice"><div class="wrap">
+  <h2>What's on now</h2>
+  <div class="guide" id="guide"></div>
+</div></section>
+
+<style>
+.req{padding-block:46px;display:grid;grid-template-columns:330px minmax(0,1fr);gap:36px}
+.req>div>p{margin:8px 0 18px}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:var(--deep);border-radius:22px;padding:16px;max-width:330px}
+.pad output{grid-column:1/-1;background:var(--ice2);color:var(--ink);border-radius:10px;font-size:34px;font-weight:800;text-align:center;letter-spacing:.2em;line-height:1.500}
+.pad button{font-size:24px;min-height:54px}
+.pad .wide{font-size:17px;padding:4px}
+#said{min-height:3em;margin-top:12px;font-weight:700}
+.codes{columns:2;column-gap:30px}
+.codes button{display:flex;gap:12px;width:100%;break-inside:avoid;background:none;color:#fff;text-align:left;padding:7px 8px;font-weight:500;line-height:1.200;align-items:center}
+.codes button:hover{background:var(--deep)}
+.codes b{color:var(--lemon);font-size:21px;font-weight:800}
+.codes small{display:block;font-size:14px}
+.shout{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap;max-width:330px}
+.shout label{flex:1 1 100%;font-weight:700}
+.shout input{flex:1 1 150px;min-height:44px;border:0;border-radius:14px;padding:4px 14px;background:#fff;color:var(--ink)}
+@media(max-width:900px){.req{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.codes{columns:1}}
+</style>
+<section class="wrap req">
+  <div>
+    <h2>Request line</h2>
+    <p>Punch in a code, or tap a video. It plays next. Calls are free, unlike 2003.</p>
+    <div class="pad" id="pad"><output id="dial">---</output></div>
+    <p id="said" role="status"></p>
+    <form class="shout" id="shout"><label for="sms">Text a shout-out to the screen</label><input id="sms" maxlength="80" autocomplete="off" placeholder="Hiya to Nan in Leith"><button>Send</button></form>
+  </div>
+  <div class="codes" id="codes"></div>
+</section>
+
+<style>
+.src{background:var(--deep);padding-block:46px 60px}
+.src .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 44px;margin-top:22px}
+.src h3{font-size:22px;line-height:1.15;color:var(--lemon);margin-bottom:4px}
+.src p{max-width:66ch}
+.src .fine{margin-top:34px;font-size:15px}
+@media(max-width:760px){.src .cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="src"><div class="wrap">
+  <h2>What was really on</h2>
+  <div class="cols">
+    <div><h3>Pop stars did present the countdowns</h3><p>In November 2009 Music Week previewed JLS's Christmas Cracker and Peter Andre's Xmas Xtravaganza Top 50 on 4Music, with Brian Blessed's Santa Blessed Festive 50 and Neil Fox's Top 40 over on Magic. <a href="https://www.worldradiohistory.com/UK/Music-Week/2009/2009-11-21-Music-Week.pdf">Music Week, 21 Nov 2009</a></p></div>
+    <div><h3>Viva had its own famous faces</h3><p>Its listings include It's Christmas with Noddy Holder, Emma Bunton's Perfect Christmas and Pixie's Xmas Party Playlist. The archive gives no dates. <a href="https://www.dvber.co.uk/VIVA">DVBer</a></p></div>
+    <div><h3>Viewers rang in for videos</h3><p>The Hits began as a premium-rate phone jukebox, then moved to automated playlists and celebrity countdowns. <a href="https://en.wikipedia.org/wiki/The_Hits">The Hits</a></p></div>
+    <div><h3>Whole channels turned festive</h3><p>In November 2012 Greatest Hits TV became Christmas Hits TV and Bliss became Blissmas. <a href="https://en.wikipedia.org/wiki/Greatest_Hits_TV">Greatest Hits TV</a>, <a href="https://en.m.wikipedia.org/wiki/Christmas_by_medium">Christmas by medium</a></p></div>
+    <div><h3>The Advent 24 follows the PRS chart</h3><p>These are the 24 highest-placed songs from PRS for Music's 2010 to 2012 airplay Top 50 that we could match to a video by the listed artist. Radio plays, not telly plays. <a href="https://noise11.com/news/the-pogues-top-most-played-christmas-song-list-20121211">Full Top 50</a></p></div>
+    <div><h3>The Big Sellers 20 follows a fan's list</h3><p>The order comes from one viewer's rebuild of a 2012 best-sellers countdown, keeping the 20 songs we have a video for. We could not check it against a broadcast. <a href="https://www.youtube.com/playlist?list=PLx7inG8DP3rPZ28anJ9AEwAVU26_FaYWj">The playlist</a></p></div>
+  </div>
+  <p class="fine">Tinsel TV is a fan-made tribute and has no link to any broadcaster. Kezzi, Dean and Fiveways are invented. Videos play from YouTube. No complete playout log from the period turned up, so the exact order of any given day is a guess.</p>
+</div></section>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i), GAP=8;
+/* key: [youtube id, seconds, artist, title, year, line] */
+const V={
+pogues:['j9jbdgZidu8',243,'The Pogues feat. Kirsty MacColl','Fairytale of New York',1987,'Kept off number one in 1987 by the Pet Shop Boys. We are still cross.'],
+mariah:['yXQViqx6GMY',235,'Mariah Carey','All I Want for Christmas Is You',1994,'East 17 kept this at number two in 1994. It got its number one in 2020.'],
+bandaid:['RH-xd5bPKTA',273,'Band Aid',"Do They Know It's Christmas?",1984,'The Christmas number one of 1984.'],
+wham:['E8gmARGvPlI',279,'Wham!','Last Christmas',1984,'Stuck at number two behind Band Aid, and George was on both.'],
+lennon:['g_kj60DIq2M',214,'John & Yoko','Happy Xmas (War Is Over)',1971,'Recorded in 1971 with the Harlem Community Choir.'],
+macca:['94Ye-3C1FC8',229,'Paul McCartney','Wonderful Christmastime',1979,'Number six in the UK. Macca played the lot himself.'],
+wizzard:['IJPc7esgvsA',296,'Wizzard','I Wish It Could Be Christmas Everyday',1973,'Released the same Christmas as Slade. It got to number four.'],
+slade:['PTslBTBl1X8',227,'Slade','Merry Xmas Everybody',1973,"Christmas number one, 1973. You know what's coming at the end."],
+shaky:['N-PyWfVkjZc',221,"Shakin' Stevens",'Merry Christmas Everyone',1985,'Christmas number one, 1985.'],
+east17:['-wNhdjoF-6M',286,'East 17','Stay Another Day',1994,"Five weeks at number one. It isn't about Christmas, but the coats are."],
+rea:['DDt3u2Ev1cI',243,'Chris Rea','Driving Home for Christmas',1988,'It missed the Top 40 the first time round.'],
+elton:['QWMqfKjJoKc',268,'Elton John','Step Into Christmas',1973,"This is the clip from Gilbert O'Sullivan's show."],
+pretenders:['AEyGZlBdkaA',217,'The Pretenders','2000 Miles',1983,'Written by Chrissie Hynde, all on her own.'],
+cilmi:['BiJ6I58hSy0',155,'Gabriella Cilmi','Warm This Winter',2008,'You know this one from the Co-op advert.'],
+jona:['rDBfGrfUuug',176,'Jona Lewie','Stop the Cavalry',1980,'Number three in 1980. Dub-a-dub-a-dum-dum.'],
+lake:['yfY4b1NszpY',209,'Greg Lake','I Believe in Father Christmas',1975,'Only Bohemian Rhapsody could keep this off the top.'],
+coldplay:['z1rYmzQ8C9Q',270,'Coldplay','Christmas Lights',2010,'The newest song in the Advent 24.'],
+waitresses:['nud2TQNahaU',272,'The Waitresses','Christmas Wrapping',1981,'It only reached number 45. The nation caught up later.'],
+bonjovi:['XFF99j-0e84',140,'Bon Jovi','Please Come Home for Christmas',1994,'Jon Bon Jovi, going it alone for a charity Christmas album.'],
+mud:['NJ6kJ7GWtv0',228,'Mud','Lonely This Christmas',1974,'Christmas number one, 1974, and the best Elvis impression in Surrey.'],
+mistletoe:['rZCEBibnRM8',237,'Cliff Richard','Mistletoe and Wine',1988,'Christmas number one, 1988. Sway if you love it.'],
+darkness:['lrVg1toMzuo',223,'The Darkness',"Christmas Time (Don't Let the Bells End)",2003,'Pipped by Mad World in one of the closest races ever.'],
+boney:['cmm1gt_2SkQ',259,'Boney M.',"Mary's Boy Child / Oh My Lord",1978,'Christmas number one, 1978, in very white fur.'],
+frankie:['WtdRv6GT9Zg',299,'Frankie Goes to Hollywood','The Power of Love',1984,'Not a Christmas song, until you see the video.'],
+ba20:['_UZ--sD_DBQ',349,'Band Aid 20',"Do They Know It's Christmas?",2004,'Christmas number one, 2004. How many faces can you name?'],
+cheeky:['bzhdeMahaTM',194,'The Cheeky Girls','Have a Cheeky Christmas',2003,'It went Top 10. You all did this.'],
+melkim:['hdnaPAJgAQI',230,'Mel & Kim',"Rockin' Around the Christmas Tree",1987,'That is Mel Smith and Kim Wilde, for Comic Relief.'],
+saviour:['FTI8CWSiZ40',288,'Cliff Richard',"Saviour's Day",1990,'Christmas number one, 1990. Cliff, a clifftop, a big coat.'],
+killers:['cglLJJ0Czo8',274,'The Killers feat. Ryan Pardey',"Don't Shoot Me Santa",2007,'Santa has a grudge and Brandon is in trouble.'],
+bieber:['LUjn3RpkcKY',183,'Justin Bieber','Mistletoe',2011,'Peak fringe.'],
+buble:['SnA52s7qceM',106,'Michael Bublé','Santa Claus Is Coming to Town',2011,'He thaws out every November.'],
+leona:['j-_1-uJ6Ml4',168,'Leona Lewis','One More Sleep',2013,'The most played modern Christmas song in the UK, says PPL.'],
+tom:['E7bPhZEDVns',255,'Tom Jones & Cerys Matthews',"Baby, It's Cold Outside",1999,'Wales versus Wales. Number 17 in December 1999.'],
+blobby:['rNkgDJpcuwU',242,'Mr Blobby','Mr Blobby',1993,'Christmas number one, 1993. We have no further comment.']
+};
+const KEYS=Object.keys(V), CODE=k=>101+KEYS.indexOf(k);
+const down=a=>a.map((k,i)=>[k,a.length-i]), flat=a=>a.map(k=>[k,0]), list=s=>s.split(' ');
+/* first item plays first; countdowns end on number one */
+const ADVENT=list('frankie boney darkness mistletoe mud bonjovi waitresses coldplay lake jona cilmi pretenders elton rea east17 shaky slade wizzard macca lennon wham bandaid mariah pogues');
+const SELLERS=list('elton cheeky saviour darkness rea melkim macca wizzard lennon mud shaky mariah east17 mistletoe pogues ba20 slade wham boney bandaid');
+const CH=[
+ {name:'Tinsel',about:'Celebrity countdowns',progs:[{n:'The Advent 24',by:'with Kezzi and Dean from Fiveways',s:down(ADVENT)},{n:'The Big Sellers 20',by:'with Kezzi and Dean from Fiveways',s:down(SELLERS)}]},
+ {name:'Noughties',about:'New stuff, 1999 to 2013',progs:[{n:'Xmas: The New School',by:'Non-stop',s:flat(list('darkness cilmi leona ba20 cheeky killers coldplay buble tom bieber'))}]},
+ {name:'Slowies',about:'For staring out of windows',progs:[{n:'Snogs Under Snow',by:'Non-stop',s:flat(list('east17 pretenders frankie lake coldplay mud lennon saviour bonjovi rea wham'))}]},
+ {name:'Party',about:'Office do, dry ice, regret',progs:[{n:'Christmas Floorfillers',by:'Non-stop',s:flat(list('slade shaky cheeky melkim waitresses wizzard blobby elton macca mariah jona darkness'))}]}
+];
+for(const c of CH){let t=0;c.slots=[];for(const p of c.progs){p.at=t;p.s.forEach(([k,r])=>{c.slots.push({k,r,p,at:t});t+=V[k][1]+GAP});p.end=t}c.total=t;c.shift=0}
+
+let ch=0,cur=0,player,ready=false,on=false,timer,errs=0,queue=[],asked=null;
+const now=()=>Date.now()/1000;
+const where=c=>{const t=((now()-c.shift)%c.total+c.total)%c.total;let i=c.slots.length-1;while(c.slots[i].at>t)i--;return{i,off:t-c.slots[i].at,t}};
+const hhmm=s=>new Date(s*1000).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const say=(m)=>{$('msg').textContent=m;$('msg').hidden=!m};
+
+function card(kick,big,line){$('kick').textContent=kick;$('big').textContent=big;$('say').textContent=line;$('on').hidden=on;$('card').hidden=false;$('vid').classList.add('off')}
+function strap(k){const v=V[k];$('title').textContent=v[3];$('artist').textContent=v[2]+', '+v[4];$('fact').textContent=v[5];$('code').textContent=CODE(k)}
+function roll(k,from){strap(k);$('card').hidden=true;$('vid').classList.remove('off');player.loadVideoById({videoId:V[k][0],startSeconds:from>2?from:0})}
+function bump(k,secs,kick,big,line){
+  clearTimeout(timer);if(ready)player.stopVideo();card(kick,big,line);const sl=CH[ch].slots[cur];if(!asked&&sl.r){$('title').textContent='Number '+sl.r;$('artist').textContent='Coming right up';$('fact').textContent='';$('code').textContent='?'}else strap(k);
+  if(on)timer=setTimeout(()=>roll(k,0),Math.max(3,secs)*1000)}
+function slot(i,off){
+  const c=CH[ch],s=c.slots[cur=i];asked=null;clearTimeout(timer);if(!on)strap(s.k);panel();
+  if(!on||!ready)return;
+  if(off<GAP)bump(s.k,GAP-off,s.p.n,s.r?(s.r===1?'Number one!':'Number '+s.r):V[s.k][2],s.r===1?"This is it. It's the big one.":V[s.k][5]);
+  else roll(s.k,off-GAP)}
+function goLive(){const w=where(CH[ch]);slot(w.i,w.off)}
+function after(){
+  if(queue.length){asked=queue.shift();bump(asked,GAP,'You asked for it',V[asked][2],V[asked][5]);panel();return}
+  if(asked){asked=null;return goLive()}
+  const n=CH[ch].slots.length,w=where(CH[ch]),d=(w.i-cur+n)%n;
+  if(d<4||d>n/2)slot((cur+1)%n,0);else slot(w.i,w.off)}
+
+function row(s,secret){const l=el('li');if(s.r)l.append(el('b',s.r));l.append(el('span',secret?'Who could it be?':V[s.k][2]+', '+V[s.k][3]));return l}
+function panel(){
+  const c=CH[ch],s=c.slots[cur],n=c.slots.length;
+  $('prog').textContent=asked?'Request line':s.p.n;
+  const base=now()-where(c).t;
+  $('when').textContent=asked?'Back to the channel after this':s.p.by+', '+hhmm(base+s.p.at)+' to '+hhmm(base+s.p.end);
+  $('num').hidden=!s.r||!!asked;$('num').textContent=s.r;
+  const nx=[];for(let j=1;j<3;j++)nx.push(c.slots[(cur+j)%n]);
+  $('next').replaceChildren(...queue.map(k=>{const l=el('li');l.append(el('span','Your request: '+V[k][3]));return l}),...nx.map(x=>row(x,x.r>0)));
+  const pv=[];for(let j=1;j<3;j++){const x=c.slots[cur-j];if(x&&x.p===s.p)pv.push(x)}
+  $('sofar').hidden=!s.r||!pv.length;$('prev').replaceChildren(...pv.map(x=>row(x)));
+  $('live').hidden=!c.shift;
+  [...$('chans').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===ch))}
+function guide(){
+  $('guide').replaceChildren(...CH.map((c,i)=>{const w=where(c),s=c.slots[w.i],x=c.slots[(w.i+1)%c.slots.length],b=el('button');
+    b.setAttribute('aria-pressed',i===ch);b.dataset.c=i;
+    const a=el('span'),d=el('span'),e=el('span');a.append(el('b',(i+1)+' '+c.name),el('small',c.about));
+    d.append(el('span','Now: '+V[s.k][2]),el('small',V[s.k][3]));
+    e.append(el('span',x.r?'Next: number '+x.r:'Next: '+V[x.k][2]),el('small',x.r?s.p.n:V[x.k][3]));b.append(a,d,e);return b}))}
+function tune(i){ch=i;queue=[];errs=0;goLive();guide()}
+
+/* YouTube */
+function boot(){
+  if(location.protocol==='file:')return say('YouTube will not play in a page opened from a folder. Put this file on a web host, or run a local server, and it will work.');
+  const s=el('script');s.src='https://www.youtube.com/iframe_api';
+  s.onerror=()=>say('This preview blocks YouTube. Open the page from its own web address to watch.');document.head.append(s)}
+window.onYouTubeIframeAPIReady=()=>{player=new YT.Player('yt',{width:'100%',height:'100%',playerVars:{controls:0,disablekb:1,playsinline:1,rel:0,iv_load_policy:3,origin:location.origin},events:{
+  onReady(){ready=true;player.setVolume(+$('vol').value);if(on)goLive()},
+  onStateChange(e){if(e.data===1){errs=0;say('');watch=0}if(e.data===0&&!$('vid').classList.contains('off'))after()},
+  onError(){if(++errs>4){clearTimeout(timer);card('Technical fault','Back soon','');return say('Several videos in a row refused to play. Check the connection or any ad blocker, then change channel.')}
+    clearTimeout(timer);card('Technical fault','Bear with us','That tape has gone missing. Here comes the next one.');timer=setTimeout(after,2500)}}})};
+let watch=0;
+setInterval(()=>{tick();if(on&&ready&&!$('vid').classList.contains('off')){const st=player.getPlayerState();if(st===-1||st===5||st===2){if(++watch===6)say('If the picture is stuck, tap it once to start it.')}else watch=0}},1000);
+
+/* controls */
+$('on').onclick=()=>{on=true;if(!player)card('Warming up','One sec','Just wiggling the aerial.');$('on').hidden=true;if(ready)goLive()};
+CH.forEach((c,i)=>{const b=el('button',(i+1)+' '+c.name);b.onclick=()=>tune(i);$('chans').append(b)});
+$('guide').onclick=e=>{const b=e.target.closest('button');if(b){tune(+b.dataset.c);$('stage').scrollIntoView({block:'start'})}};
+$('over').onclick=()=>{const c=CH[ch],p=c.slots[cur].p;c.shift=((now()-p.at)%c.total);tune(ch)};
+$('live').onclick=()=>{CH[ch].shift=0;tune(ch)};
+$('mute').onclick=()=>{const m=$('mute').getAttribute('aria-pressed')!=='true';$('mute').setAttribute('aria-pressed',m);$('mute').textContent=m?'Unmute':'Mute';if(ready)m?player.mute():player.unMute()};
+$('vol').oninput=()=>ready&&player.setVolume(+$('vol').value);
+if(!document.fullscreenEnabled)$('full').hidden=true;
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('stage').requestFullscreen().catch(()=>{});
+addEventListener('keydown',e=>{if(e.target.matches('input')||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key>='1'&&e.key<=String(CH.length))tune(e.key-1);if(e.key==='m')$('mute').click();if(e.key==='f')$('full').click()});
+
+/* requests */
+let dial='';
+function request(k){if(queue.includes(k))return $('said').textContent='Already in the queue: '+V[k][3]+'.';queue.push(k);$('said').textContent=V[k][3]+' is lined up'+(on?' to play next.':'. Switch the telly on to hear it.');panel()}
+function press(x){
+  if(x==='Clear')dial='';else dial=(dial+x).slice(0,3);
+  $('dial').textContent=dial.padEnd(3,'-');
+  if(dial.length===3){const k=KEYS[+dial-101];if(k)request(k);else $('said').textContent='No video on '+dial+'. Codes run from 101 to '+CODE(KEYS.at(-1))+'.';dial='';setTimeout(()=>{if(!dial)$('dial').textContent='---'},900)}}
+['1','2','3','4','5','6','7','8','9','Clear','0'].forEach(x=>{const b=el('button',x,x==='Clear'?'wide':'');b.type='button';b.onclick=()=>press(x);$('pad').append(b)});
+KEYS.forEach(k=>{const b=el('button');const s=el('span',V[k][3]);s.append(el('small',V[k][2]+', '+V[k][4]));b.append(el('b',CODE(k)),s);b.onclick=()=>request(k);$('codes').append(b)});
+
+/* ticker: invented messages plus the viewer's own, kept in this browser only */
+let mine=[];try{mine=JSON.parse(localStorage.tinselShouts||'[]')}catch{}
+const SHOUTS=['GEMMA 4 DAZ, SOZ ABOUT THE XMAS DO','PLAY SLADE AGEN PLZ, THE LADS IN UNIT 7','MERRY XMAS 2 ALL AT ST AIDANS 6TH FORM','WHO HAS GOT MY TINSEL, KATH ACCOUNTS','JAMIE IN LEEDS SAYS HIYA 2 HIS NAN','MUM PUT THE BIG LIGHT OFF'];
+function shouts(){$('tick').replaceChildren(...[...mine,...SHOUTS].map(m=>el('span',m)))}
+$('shout').onsubmit=e=>{e.preventDefault();const m=$('sms').value.trim();if(!m)return;mine=[m.toUpperCase(),...mine].slice(0,8);try{localStorage.tinselShouts=JSON.stringify(mine)}catch{}$('sms').value='';shouts();$('said').textContent='Your shout-out is on the ticker.'};
+
+/* clock */
+let lastSlots='';
+function tick(){
+  const d=new Date();$('clock').textContent=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  const t=new Date(d.getFullYear(),d.getMonth(),d.getDate());let x=new Date(d.getFullYear(),11,25);if(t>x)x=new Date(d.getFullYear()+1,11,25);
+  const n=Math.round((x-t)/864e5);$('sleeps').textContent=n===0?"It's Christmas!":n===1?'1 more sleep':n+' sleeps to go';
+  const sig=CH.map(c=>where(c).i).join();if(sig!==lastSlots){lastSlots=sig;guide();if(!on){cur=where(CH[ch]).i;strap(CH[ch].slots[cur].k);panel()}}}
+shouts();cur=where(CH[0]).i;strap(CH[0].slots[cur].k);panel();tick();boot();
+}
+</script>
+</body>
+</html>
