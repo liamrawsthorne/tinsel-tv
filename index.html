@@ -94,13 +94,17 @@ input[type=range]{accent-color:var(--lemon);width:130px;height:44px}
         <div>
           <p class="kick" id="kick">Christmas music videos, all day long</p>
           <p class="big" id="big">Turn it on</p>
-          <p class="say" id="say">Kezzi and Dean from Fiveways are counting them down.</p>
+          <p class="say" id="say">Three real celebrity countdowns, in the order fans say they ran.</p>
           <button id="on">Switch on the telly</button>
         </div>
-        <svg viewBox="0 0 400 330" role="img" aria-label="Cartoon of the two presenters in Santa hats">
-          <g><path d="M30 330c0-80 35-112 92-112s92 32 92 112z" fill="#a5e0fb"/><path d="M96 218h52v24q-26 24-52 0z" fill="#b9704a"/><path d="M58 118q-8 110 20 122l12-60h64l12 60q30-20 20-122z" fill="#3b0412"/><ellipse cx="122" cy="150" rx="50" ry="60" fill="#d08a60"/><path d="M72 128q50-36 100 0-6-46-50-46t-50 46z" fill="#3b0412"/><path d="M64 108q4-88 74-84 50 6 62 66l-14 8q-18-26-30-30l22 40z" fill="#e8253f"/><circle cx="194" cy="100" r="15" fill="#fff"/><rect x="58" y="96" width="126" height="28" rx="14" fill="#fff"/><g fill="#3b0412"><circle cx="104" cy="152" r="6"/><circle cx="142" cy="152" r="6"/></g><path d="M100 174q23 26 46 0z" fill="#fff"/><circle cx="72" cy="172" r="9" fill="none" stroke="#ffe14d" stroke-width="5"/><circle cx="172" cy="172" r="9" fill="none" stroke="#ffe14d" stroke-width="5"/></g>
-          <g><path d="M190 330c0-84 36-104 96-104s96 20 96 104z" fill="#ffe14d"/><path d="M190 330q4-40 16-62l22 62zm192 0q-4-40-16-62l-22 62z" fill="#fff"/><path d="M262 218h48v24q-24 22-48 0z" fill="#e5a987"/><ellipse cx="286" cy="154" rx="50" ry="60" fill="#f6c3a4"/><path d="M234 140q0-20 12-30l10 24 14-22 14 22 14-22 12 22 16-22q12 10 10 30l-6-8H240z" fill="#ffdf8a"/><path d="M228 110q4-86 72-84 52 4 68 58l-16 10q-16-22-32-26l24 42z" fill="#fff"/><circle cx="360" cy="94" r="15" fill="#a5e0fb"/><rect x="222" y="98" width="128" height="28" rx="14" fill="#a5e0fb"/><g fill="#3b0412"><circle cx="268" cy="156" r="6"/><circle cx="306" cy="156" r="6"/></g><path d="M264 182q22 18 44-4" fill="none" stroke="#3b0412" stroke-width="6" stroke-linecap="round"/></g>
-          <g><rect x="205" y="244" width="22" height="70" rx="11" fill="#3b0412"/><circle cx="216" cy="238" r="23" fill="#7d0820" stroke="#fff" stroke-width="5"/></g>
+        <svg viewBox="0 0 400 330" role="img" aria-label="Cartoon of an old telly wearing a Santa hat">
+          <path d="M96 322l22-40h30l-18 40zM304 322l-22-40h-30l18 40z" fill="#3b0412"/>
+          <rect x="44" y="104" width="312" height="190" rx="34" fill="#ffe14d"/>
+          <rect x="66" y="126" width="208" height="146" rx="24" fill="#3b0412"/><rect x="78" y="138" width="184" height="122" rx="16" fill="#a5e0fb"/>
+          <path id="tvstar" d="M170 148l14 32 35 3-27 23 8 34-30-18-30 18 8-34-27-23 35-3z" fill="#c8102e"/>
+          <text id="tvnum" x="170" y="232" text-anchor="middle" font-size="98" font-weight="800" letter-spacing="-4" fill="#c8102e"></text>
+          <circle cx="314" cy="158" r="19" fill="#3b0412"/><circle cx="314" cy="208" r="19" fill="#3b0412"/><path d="M311 144h6v16h-6zM300 205h16v6h-16z" fill="#ffe14d"/><g fill="#3b0412"><rect x="294" y="240" width="40" height="6" rx="3"/><rect x="294" y="252" width="40" height="6" rx="3"/></g>
+          <path d="M92 92q14-82 108-82 74 0 110 66l-22 14q-24-26-50-32l22 34z" fill="#7d0820"/><circle cx="304" cy="86" r="20" fill="#fff"/><rect x="74" y="80" width="204" height="36" rx="18" fill="#fff"/>
         </svg>
       </div>
     </div>
@@ -143,6 +147,27 @@ input[type=range]{accent-color:var(--lemon);width:130px;height:44px}
 </div></section>
 
 <style>
+.shows{padding-block:46px 0}
+.shows>p{margin-top:6px;max-width:66ch}
+.shows .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px;align-items:start}
+.show{background:var(--deep);border-radius:22px;padding:20px}
+.show .who{font-weight:700;color:var(--lemon);font-size:19px}
+.show h3{font-size:27px;line-height:1.05;font-weight:800;margin:2px 0 14px;text-wrap:balance}
+.show summary{cursor:pointer;font-weight:700;padding:12px 0 6px;min-height:44px}
+.show li button{display:flex;gap:10px;width:100%;background:none;color:#fff;text-align:left;font-weight:500;padding:5px 4px;line-height:1.2;align-items:center;border-radius:10px}
+.show li button:hover{background:var(--red)}
+.show li b{flex:none;width:2ch;text-align:right;color:var(--lemon);font-size:20px}
+.show small{display:block;font-size:14px}
+@media(max-width:900px){.shows .row{grid-template-columns:minmax(0,1fr)}.show h3{min-height:0}}
+@media(min-width:901px){.show h3{min-height:2.1em}}
+</style>
+<section class="wrap shows">
+  <h2>The celebrity countdowns</h2>
+  <p>Real shows with their real picks, all on channel 1. Start one at number 50, or open the list and jump in anywhere.</p>
+  <div class="row" id="shows"></div>
+</section>
+
+<style>
 .req{padding-block:46px;display:grid;grid-template-columns:330px minmax(0,1fr);gap:36px}
 .req>div>p{margin:8px 0 18px}
 .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:var(--deep);border-radius:22px;padding:16px;max-width:330px}
@@ -153,12 +178,13 @@ input[type=range]{accent-color:var(--lemon);width:130px;height:44px}
 .codes{columns:2;column-gap:30px}
 .codes button{display:flex;gap:12px;width:100%;break-inside:avoid;background:none;color:#fff;text-align:left;padding:7px 8px;font-weight:500;line-height:1.200;align-items:center}
 .codes button:hover{background:var(--deep)}
-.codes b{color:var(--lemon);font-size:21px;font-weight:800}
+.codes b{flex:none;width:3ch;color:var(--lemon);font-size:21px;font-weight:800}
 .codes small{display:block;font-size:14px}
 .shout{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap;max-width:330px}
 .shout label{flex:1 1 100%;font-weight:700}
 .shout input{flex:1 1 150px;min-height:44px;border:0;border-radius:14px;padding:4px 14px;background:#fff;color:var(--ink)}
 @media(max-width:900px){.req{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:1100px){.codes{columns:3}}
 @media(max-width:560px){.codes{columns:1}}
 </style>
 <section class="wrap req">
@@ -183,14 +209,16 @@ input[type=range]{accent-color:var(--lemon);width:130px;height:44px}
 <section class="src"><div class="wrap">
   <h2>What was really on</h2>
   <div class="cols">
+    <div><h3>The celebrity lists come from a fan's archive</h3><p>One viewer has rebuilt these countdowns in order: <a href="https://www.youtube.com/playlist?list=PLOfsxcSxBwxY">Cliff, 2006</a>, <a href="https://www.youtube.com/playlist?list=PLb6Aw63Mzabg">Brian Blessed, 2008</a> and <a href="https://www.youtube.com/playlist?list=PLFcpncEimc-M">Noddy Holder, 2010</a>. The years are theirs too. We could not check the lists against a recording. Where we found an official upload, we use that instead of theirs.</p></div>
+    <div><h3>JLS and Peter Andre are missing</h3><p>Their countdowns existed, but we could not find what was in them. If you have a tape or a list, that would fix it.</p></div>
     <div><h3>Pop stars did present the countdowns</h3><p>In November 2009 Music Week previewed JLS's Christmas Cracker and Peter Andre's Xmas Xtravaganza Top 50 on 4Music, with Brian Blessed's Santa Blessed Festive 50 and Neil Fox's Top 40 over on Magic. <a href="https://www.worldradiohistory.com/UK/Music-Week/2009/2009-11-21-Music-Week.pdf">Music Week, 21 Nov 2009</a></p></div>
     <div><h3>Viva had its own famous faces</h3><p>Its listings include It's Christmas with Noddy Holder, Emma Bunton's Perfect Christmas and Pixie's Xmas Party Playlist. The archive gives no dates. <a href="https://www.dvber.co.uk/VIVA">DVBer</a></p></div>
     <div><h3>Viewers rang in for videos</h3><p>The Hits began as a premium-rate phone jukebox, then moved to automated playlists and celebrity countdowns. <a href="https://en.wikipedia.org/wiki/The_Hits">The Hits</a></p></div>
     <div><h3>Whole channels turned festive</h3><p>In November 2012 Greatest Hits TV became Christmas Hits TV and Bliss became Blissmas. <a href="https://en.wikipedia.org/wiki/Greatest_Hits_TV">Greatest Hits TV</a>, <a href="https://en.m.wikipedia.org/wiki/Christmas_by_medium">Christmas by medium</a></p></div>
-    <div><h3>The Advent 24 follows the PRS chart</h3><p>These are the 24 highest-placed songs from PRS for Music's 2010 to 2012 airplay Top 50 that we could match to a video by the listed artist. Radio plays, not telly plays. <a href="https://noise11.com/news/the-pogues-top-most-played-christmas-song-list-20121211">Full Top 50</a></p></div>
-    <div><h3>The Big Sellers 20 follows a fan's list</h3><p>The order comes from one viewer's rebuild of a 2012 best-sellers countdown, keeping the 20 songs we have a video for. We could not check it against a broadcast. <a href="https://www.youtube.com/playlist?list=PLx7inG8DP3rPZ28anJ9AEwAVU26_FaYWj">The playlist</a></p></div>
+    <div><h3>The Advent 24 follows the PRS chart</h3><p>These are 24 of the high-placed songs from PRS for Music's 2010 to 2012 airplay Top 50, in its order. Radio plays, not telly plays. <a href="https://noise11.com/news/the-pogues-top-most-played-christmas-song-list-20121211">Full Top 50</a></p></div>
+    <div><h3>The Big Sellers 20 follows a fan's list</h3><p>The order comes from one viewer's rebuild of a 2012 best-sellers countdown, keeping 20 of its songs. We could not check it against a broadcast. <a href="https://www.youtube.com/playlist?list=PLx7inG8DP3rPZ28anJ9AEwAVU26_FaYWj">The playlist</a></p></div>
   </div>
-  <p class="fine">Tinsel TV is a fan-made tribute and has no link to any broadcaster. Kezzi, Dean and Fiveways are invented. Videos play from YouTube. No complete playout log from the period turned up, so the exact order of any given day is a guess.</p>
+  <p class="fine">Tinsel TV is a fan-made tribute and has no link to any broadcaster. Cliff Richard, Brian Blessed and Noddy Holder are not involved, and the facts on screen are ours, not theirs. Videos play from YouTube. No complete playout log from the period turned up, so the exact order of any given day is a guess.</p>
 </div></section>
 </main>
 
@@ -204,13 +232,13 @@ mariah:['yXQViqx6GMY',235,'Mariah Carey','All I Want for Christmas Is You',1994,
 bandaid:['RH-xd5bPKTA',273,'Band Aid',"Do They Know It's Christmas?",1984,'The Christmas number one of 1984.'],
 wham:['E8gmARGvPlI',279,'Wham!','Last Christmas',1984,'Stuck at number two behind Band Aid, and George was on both.'],
 lennon:['g_kj60DIq2M',214,'John & Yoko','Happy Xmas (War Is Over)',1971,'Recorded in 1971 with the Harlem Community Choir.'],
-macca:['94Ye-3C1FC8',229,'Paul McCartney','Wonderful Christmastime',1979,'Number six in the UK. Macca played the lot himself.'],
+macca:['94Ye-3C1FC8',227,'Paul McCartney','Wonderful Christmastime',1979,'Number six in the UK. Macca played the lot himself.'],
 wizzard:['IJPc7esgvsA',296,'Wizzard','I Wish It Could Be Christmas Everyday',1973,'Released the same Christmas as Slade. It got to number four.'],
 slade:['PTslBTBl1X8',227,'Slade','Merry Xmas Everybody',1973,"Christmas number one, 1973. You know what's coming at the end."],
 shaky:['N-PyWfVkjZc',221,"Shakin' Stevens",'Merry Christmas Everyone',1985,'Christmas number one, 1985.'],
 east17:['-wNhdjoF-6M',286,'East 17','Stay Another Day',1994,"Five weeks at number one. It isn't about Christmas, but the coats are."],
 rea:['DDt3u2Ev1cI',243,'Chris Rea','Driving Home for Christmas',1988,'It missed the Top 40 the first time round.'],
-elton:['QWMqfKjJoKc',268,'Elton John','Step Into Christmas',1973,"This is the clip from Gilbert O'Sullivan's show."],
+elton:['IbRtGMm96F8',246,'Elton John','Step Into Christmas',1973,'Only number 24 in 1973. It has done rather better since.'],
 pretenders:['AEyGZlBdkaA',217,'The Pretenders','2000 Miles',1983,'Written by Chrissie Hynde, all on her own.'],
 cilmi:['BiJ6I58hSy0',155,'Gabriella Cilmi','Warm This Winter',2008,'You know this one from the Co-op advert.'],
 jona:['rDBfGrfUuug',176,'Jona Lewie','Stop the Cavalry',1980,'Number three in 1980. Dub-a-dub-a-dum-dum.'],
@@ -232,18 +260,74 @@ bieber:['LUjn3RpkcKY',183,'Justin Bieber','Mistletoe',2011,'Peak fringe.'],
 buble:['SnA52s7qceM',106,'Michael Bublé','Santa Claus Is Coming to Town',2011,'He thaws out every November.'],
 leona:['j-_1-uJ6Ml4',168,'Leona Lewis','One More Sleep',2013,'The most played modern Christmas song in the UK, says PPL.'],
 tom:['E7bPhZEDVns',255,'Tom Jones & Cerys Matthews',"Baby, It's Cold Outside",1999,'Wales versus Wales. Number 17 in December 1999.'],
-blobby:['rNkgDJpcuwU',242,'Mr Blobby','Mr Blobby',1993,'Christmas number one, 1993. We have no further comment.']
+blobby:['rNkgDJpcuwU',242,'Mr Blobby','Mr Blobby',1993,'Christmas number one, 1993. We have no further comment.'],
+pipes:['B3q4Up5ugTc',241,'Paul McCartney','Pipes of Peace',1983,'Number one in January 1984. The video restages the 1914 Christmas truce.'],
+abbadream:['b-_X-XezEC8',157,'ABBA','I Have a Dream',1979,'Held at number two by Pink Floyd. This is the concert clip.'],
+spice:['FA5jsa1lR9c',233,'Spice Girls','2 Become 1',1996,'Christmas number one, 1996.'],
+queen:['CjWQZBmJf6M',240,'Queen',"A Winter's Tale",1995,'Number six in December 1995. Written by Freddie in Montreux.'],
+luther:['73oZyC6Jc30',304,'Luther Vandross','Every Year, Every Christmas',1995,'From his album This Is Christmas.'],
+rick:['rF1NHU_0NQE',184,'Rick Astley','When I Fall in Love',1987,"Number two, with Nat King Cole's version back in the chart as well."],
+enya:['Odihck81MZA',222,'Enya','Oíche Chiúin (Silent Night)',1988,'Silent Night, sung in Irish.'],
+darlene:['r1uJPGRfO5Y',264,'Darlene Love','All Alone on Christmas',1992,'From Home Alone 2, with some of the E Street Band.'],
+robson:['b74A7BP6Rvo',175,'Robson & Jerome','I Believe',1995,'Four weeks at number one, until Earth Song turned up.'],
+pickets:['FN2X5JwMdEE',216,'The Flying Pickets','Only You',1983,'Christmas number one, 1983, and not an instrument in sight.'],
+westsun:['Xdv83MFJd7U',242,'Westlife','Seasons in the Sun',1999,'Half of the 1999 Christmas number one. The other half was I Have a Dream.'],
+mariahjoy:['TtRgKvLkLHM',332,'Mariah Carey','Joy to the World',1994,'Live at St John the Divine in New York.'],
+essex:['J3c18V3ChIs',258,'David Essex',"A Winter's Tale",1982,'A number two hit, written with Mike Batt and Tim Rice.'],
+u2:['mmZBC92pgrE',139,'U2','Christmas (Baby Please Come Home)',1987,'Recorded for the first A Very Special Christmas album.'],
+burgh:['KODskj8gd74',296,'Chris de Burgh','A Spaceman Came Travelling',1975,'It took eleven years to reach the UK chart.'],
+destiny:['klO0uaaEqIs',154,"Destiny's Child",'Rudolph the Red-Nosed Reindeer',2004,'Beyoncé, Kelly and Michelle take the sleigh.'],
+elvis:['3KK6sMo8NBY',156,'Elvis Presley & Martina McBride','Blue Christmas',2008,'His half is from 1968. Hers was added forty years later.'],
+mull:['Plhtk_XJqhM',286,'Wings','Mull of Kintyre',1977,'Christmas number one, 1977. The first single to sell two million in the UK.'],
+chiq:['p4QqMKe3rwY',320,'ABBA','Chiquitita',1979,'Number two in 1979. The royalties went to UNICEF.'],
+whitney:['3JWTaaS7LdU',274,'Whitney Houston','I Will Always Love You',1992,'Ten weeks at number one, Christmas included.'],
+frogs:['gVfaf43W9cM',207,'Paul McCartney & the Frog Chorus','We All Stand Together',1984,'Rupert Bear took this to number three.'],
+xtina:['Gy9ttAwDonc',278,'Christina Aguilera','The Christmas Song',1999,'Same year as Genie in a Bottle.'],
+sinatra:['xNpEiPKQ-yI',215,'Frank Sinatra','Silent Night',0,'Lights down for this one.'],
+bowie:['lCpXMy5GalI',263,'Bing Crosby & David Bowie','Peace on Earth / Little Drummer Boy',1977,'Filmed in 1977. A number three hit in 1982.'],
+aled:['wQt6NmOKzYw',207,'Aled Jones','Walking in the Air',1985,'Number five in 1985. It was Peter Auty singing in The Snowman itself.'],
+mathis:['ZCqhX89WV_0',252,'Johnny Mathis','When a Child Is Born',1976,'Christmas number one, 1976.'],
+bing:['LwT3LS1e9aY',161,'Bing Crosby','White Christmas',1942,'Widely reckoned the best-selling single of all time.'],
+christie:['zL1i02HTenE',201,'Tony Christie','Merry Xmas Everybody',2005,'Slade, by way of Amarillo.'],
+babe:['mmpOuB32ZGk',516,'Avid Merrion, Davina McCall & Patsy Kensit','I Got You Babe',2004,"The Bo' Selecta! lot. Number five in 2004."],
+ketchup:['BlktoJ6BjwM',224,'Las Ketchup','The Ketchup Song (Christmas Version)',2002,'The autumn number one, with added snow.'],
+bjorn:['exfDHCIrZoE',170,'Björn Again','Santa Claus Is Coming to Town',1992,'The ABBA tribute act, having a night off from ABBA.'],
+g4:['KaEMXuR-Uk0',174,'G4','When a Child Is Born',2005,'Runners-up in the first series of The X Factor.'],
+caravan:['ehfiQd7lcPY',216,'The Housemartins','Caravan of Love',1986,'Number one in December 1986, but Jackie Wilson had it by Christmas.'],
+puppy:['k72LbswIXMQ',191,'S Club Juniors','Puppy Love',2002,'It shared a single with Sleigh Ride.'],
+crimbo:['ogCkG1spfKk',414,"Bo' Selecta!",'Proper Crimbo',2003,'Number four in December 2003. Bless.'],
+winslet:['_vId_4r925o',262,'Kate Winslet','What If',2001,'Number six, from an animated Christmas Carol.'],
+cliff21:['mEAmB6ekIfs',239,'Cliff Richard','21st Century Christmas',2006,'Number two in December 2006.'],
+robbie:['f43nR8Wu_1Y',188,'Robbie Williams & Nicole Kidman',"Somethin' Stupid",2001,'Christmas number one, 2001.'],
+sclub:['WB9_sf6oV1o',238,'S Club 7','Never Had a Dream Come True',2000,'The Children in Need single for 2000. It went to number one.'],
+faith:['Bt3Y3HJpXQs',244,'Faith Hill','Where Are You Christmas?',2000,'From The Grinch.'],
+haskell:['aNhfdZe5njk',240,'Gordon Haskell','How Wonderful You Are',2001,'Radio 2 listeners took this to number two.'],
+connick:['c5CaLcAA7ek',212,'Harry Connick Jr.','When My Heart Finds Christmas',1993,'The title song of his first Christmas album.'],
+boyz:['k4s1wSCvs8k',246,'Boyz II Men feat. Brian McKnight','Let It Snow',1993,'Same title, different song.'],
+westdream:['_HkL8GuU9_0',261,'Westlife','I Have a Dream',1999,'The other half of the 1999 Christmas number one.'],
+abbany:['3Uo0JAUWijM',269,'ABBA','Happy New Year',1980,'From the Super Trouper album. Not all that happy.'],
+angel:['TRcxXC7haWs',349,'R. Kelly & Celine Dion',"I'm Your Angel",1998,'Number three in 1998.'],
+oldfield:['VCvz7uflMIU',185,'Mike Oldfield','In Dulci Jubilo',1975,'Number four, and he played nearly all of it.'],
+ildivo:['a5j_XuATgRU',238,'Il Divo','O Holy Night',2005,'From The Christmas Collection. This clip was filmed in Mérida.']
 };
 const KEYS=Object.keys(V), CODE=k=>101+KEYS.indexOf(k);
 const down=a=>a.map((k,i)=>[k,a.length-i]), flat=a=>a.map(k=>[k,0]), list=s=>s.split(' ');
 /* first item plays first; countdowns end on number one */
 const ADVENT=list('frankie boney darkness mistletoe mud bonjovi waitresses coldplay lake jona cilmi pretenders elton rea east17 shaky slade wizzard macca lennon wham bandaid mariah pogues');
 const SELLERS=list('elton cheeky saviour darkness rea melkim macca wizzard lennon mud shaky mariah east17 mistletoe pogues ba20 slade wham boney bandaid');
+/* celebrity lists, 50 down to 1, as rebuilt by a fan archivist */
+const CLIFF=list('christie destiny babe ketchup bjorn mariahjoy queen tom g4 cheeky darkness caravan puppy bonjovi crimbo chiq ba20 winslet rick pretenders cliff21 elton saviour mull pickets robbie sclub melkim lake whitney macca east17 frankie shaky bowie aled jona sinatra mathis mariah bing boney mud bandaid wizzard wham lennon mistletoe slade pogues');
+const BLESSED=list('tom saviour faith robson haskell darlene connick boyz mariahjoy bonjovi westdream burgh abbany elvis angel oldfield ildivo winslet u2 pretenders mud east17 darkness enya frogs whitney shaky destiny frankie bowie wizzard rick mathis robbie elton lake melkim lennon boney bandaid xtina macca pogues wham mariah slade aled jona mistletoe bing');
+const NODDY=list('pipes pretenders tom abbadream elton spice queen luther rick enya saviour darlene robson pickets westsun mariahjoy essex u2 burgh bonjovi destiny darkness frankie elvis mull chiq lake east17 whitney frogs xtina mud sinatra wizzard melkim macca bowie jona aled mathis mariah shaky boney mistletoe wham bandaid bing pogues lennon slade');
 const CH=[
- {name:'Tinsel',about:'Celebrity countdowns',progs:[{n:'The Advent 24',by:'with Kezzi and Dean from Fiveways',s:down(ADVENT)},{n:'The Big Sellers 20',by:'with Kezzi and Dean from Fiveways',s:down(SELLERS)}]},
- {name:'Noughties',about:'New stuff, 1999 to 2013',progs:[{n:'Xmas: The New School',by:'Non-stop',s:flat(list('darkness cilmi leona ba20 cheeky killers coldplay buble tom bieber'))}]},
- {name:'Slowies',about:'For staring out of windows',progs:[{n:'Snogs Under Snow',by:'Non-stop',s:flat(list('east17 pretenders frankie lake coldplay mud lennon saviour bonjovi rea wham'))}]},
- {name:'Party',about:'Office do, dry ice, regret',progs:[{n:'Christmas Floorfillers',by:'Non-stop',s:flat(list('slade shaky cheeky melkim waitresses wizzard blobby elton macca mariah jona darkness'))}]}
+ {name:'Celebs',about:'Real celebrity countdowns',progs:[
+  {n:"Cliff's Top 50 Christmas Classics",by:'Cliff Richard, 2006',who:'Cliff Richard',yr:2006,src:'PLOfsxcSxBwxY',s:down(CLIFF)},
+  {n:"Santa Blessed's Festive 50",by:'Brian Blessed, 2008',who:'Brian Blessed',yr:2008,src:'PLb6Aw63Mzabg',s:down(BLESSED)},
+  {n:"Noddy Holder's 50 Best Xmas Songs Ever",by:'Noddy Holder, 2010',who:'Noddy Holder',yr:2010,src:'PLFcpncEimc-M',s:down(NODDY)}]},
+ {name:'Charts',about:'The most played and best sold',progs:[{n:'The Advent 24',by:'From the radio airplay chart',s:down(ADVENT)},{n:'The Big Sellers 20',by:'From a 2012 best-sellers list',s:down(SELLERS)}]},
+ {name:'Noughties',about:'New stuff, 1999 to 2013',progs:[{n:'Xmas: The New School',by:'Non-stop',s:flat(list('darkness cilmi sclub leona destiny ba20 cheeky robbie killers crimbo coldplay puppy winslet buble xtina tom westsun haskell ketchup g4 cliff21 bieber christie'))}]},
+ {name:'Slowies',about:'For staring out of windows',progs:[{n:'Snogs Under Snow',by:'Non-stop',s:flat(list('east17 pretenders spice frankie lake enya coldplay essex mud whitney lennon aled saviour queen bonjovi mathis luther bowie rea pickets burgh bing sinatra wham'))}]},
+ {name:'Party',about:'Office do, dry ice, regret',progs:[{n:'Christmas Floorfillers',by:'Non-stop',s:flat(list('slade shaky cheeky melkim ketchup waitresses wizzard darlene blobby elton caravan macca bjorn u2 mariah christie jona oldfield darkness'))}]}
 ];
 for(const c of CH){let t=0;c.slots=[];for(const p of c.progs){p.at=t;p.s.forEach(([k,r])=>{c.slots.push({k,r,p,at:t});t+=V[k][1]+GAP});p.end=t}c.total=t;c.shift=0}
 
@@ -254,8 +338,8 @@ const hhmm=s=>new Date(s*1000).toLocaleTimeString('en-GB',{hour:'2-digit',minute
 const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
 const say=(m)=>{$('msg').textContent=m;$('msg').hidden=!m};
 
-function card(kick,big,line){$('kick').textContent=kick;$('big').textContent=big;$('say').textContent=line;$('on').hidden=on;$('card').hidden=false;$('vid').classList.add('off')}
-function strap(k){const v=V[k];$('title').textContent=v[3];$('artist').textContent=v[2]+', '+v[4];$('fact').textContent=v[5];$('code').textContent=CODE(k)}
+function card(kick,big,line){$('kick').textContent=kick;$('big').textContent=big;$('say').textContent=line;const m=/^Number (\d+|one!)$/.exec(big),n=m?(m[1]==='one!'?'1':m[1]):'';$('tvnum').textContent=n;$('tvstar').style.display=n?'none':'';$('on').hidden=on;$('card').hidden=false;$('vid').classList.add('off')}
+function strap(k){const v=V[k];$('title').textContent=v[3];$('artist').textContent=v[2]+(v[4]?', '+v[4]:'');$('fact').textContent=v[5];$('code').textContent=CODE(k)}
 function roll(k,from){strap(k);$('card').hidden=true;$('vid').classList.remove('off');player.loadVideoById({videoId:V[k][0],startSeconds:from>2?from:0})}
 function bump(k,secs,kick,big,line){
   clearTimeout(timer);if(ready)player.stopVideo();card(kick,big,line);const sl=CH[ch].slots[cur];if(!asked&&sl.r){$('title').textContent='Number '+sl.r;$('artist').textContent='Coming right up';$('fact').textContent='';$('code').textContent='?'}else strap(k);
@@ -318,6 +402,14 @@ if(!document.fullscreenEnabled)$('full').hidden=true;
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('stage').requestFullscreen().catch(()=>{});
 addEventListener('keydown',e=>{if(e.target.matches('input')||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key>='1'&&e.key<=String(CH.length))tune(e.key-1);if(e.key==='m')$('mute').click();if(e.key==='f')$('full').click()});
 
+/* celebrity shows: start at 50 or at any number */
+function playFrom(c,s){c.shift=((now()-s.at)%c.total);if(!on)$('on').click();tune(CH.indexOf(c));$('stage').scrollIntoView({block:'start'})}
+for(const p of CH[0].progs){
+  const c=CH[0],d=el('div',null,'show'),b=el('button','Start at number 50'),t=el('details'),o=el('ol'),ss=c.slots.filter(s=>s.p===p);
+  b.onclick=()=>playFrom(c,ss[0]);
+  ss.forEach(s=>{const l=el('li'),j=el('button'),x=el('span',V[s.k][3]);x.append(el('small',V[s.k][2]));j.append(el('b',s.r),x);j.onclick=()=>playFrom(c,s);l.append(j);o.append(l)});
+  t.append(el('summary','See the full list (spoilers)'),o);d.append(el('p',p.who+', '+p.yr,'who'),el('h3',p.n),b,t);$('shows').append(d)}
+
 /* requests */
 let dial='';
 function request(k){if(queue.includes(k))return $('said').textContent='Already in the queue: '+V[k][3]+'.';queue.push(k);$('said').textContent=V[k][3]+' is lined up'+(on?' to play next.':'. Switch the telly on to hear it.');panel()}
@@ -326,7 +418,7 @@ function press(x){
   $('dial').textContent=dial.padEnd(3,'-');
   if(dial.length===3){const k=KEYS[+dial-101];if(k)request(k);else $('said').textContent='No video on '+dial+'. Codes run from 101 to '+CODE(KEYS.at(-1))+'.';dial='';setTimeout(()=>{if(!dial)$('dial').textContent='---'},900)}}
 ['1','2','3','4','5','6','7','8','9','Clear','0'].forEach(x=>{const b=el('button',x,x==='Clear'?'wide':'');b.type='button';b.onclick=()=>press(x);$('pad').append(b)});
-KEYS.forEach(k=>{const b=el('button');const s=el('span',V[k][3]);s.append(el('small',V[k][2]+', '+V[k][4]));b.append(el('b',CODE(k)),s);b.onclick=()=>request(k);$('codes').append(b)});
+KEYS.forEach(k=>{const b=el('button');const s=el('span',V[k][3]);s.append(el('small',V[k][2]+(V[k][4]?', '+V[k][4]:'')));b.append(el('b',CODE(k)),s);b.onclick=()=>request(k);$('codes').append(b)});
 
 /* ticker: invented messages plus the viewer's own, kept in this browser only */
 let mine=[];try{mine=JSON.parse(localStorage.tinselShouts||'[]')}catch{}
